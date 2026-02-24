@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"  xmlns:th="https://www.thymeleaf.org">
+<head>
+    <title>Visioncare Hospital</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <img src="logo.png" alt="Visioncare Logo" class="logo">
+    <h1>Visioncare Hospital</h1>
+</header>
+
+<nav>
+    <a th:href="@{/login}">Login</a>
+    <a th:href="@{/register}">Register</a>
+</nav>
+
+<section class="home">
+    <h2>Welcome to Visioncare Hospital</h2>
+    <p>Your trusted partner for eye care and vision health.</p>
+</section>
+
+<footer>
+    <p>© 2026 Visioncare Hospital</p>
+</footer>
+
+</body>
+</html>

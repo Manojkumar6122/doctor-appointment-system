@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Appointments - VisionCare Eye Hospital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f9fafb;
+        }
+
+        .header {
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: #333;
+        }
+
+        .logo-icon {
+            background: #2563eb;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .main-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+
+        .empty-state {
+            background: white;
+            border-radius: 0.5rem;
+            padding: 4rem 2rem;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            color: #d1d5db;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state h2 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p {
+            color: #6b7280;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #1e40af;
+        }
+
+        .appointments-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .appointment-card {
+            background: white;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: box-shadow 0.3s;
+        }
+
+        .appointment-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .appointment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .appointment-header h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-scheduled {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .status-completed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-cancelled, .status-rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .appointment-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .appointment-actions {
+            display: flex;
+            gap: 0.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            background: white;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .action-btn:hover {
+            background: #f3f4f6;
+        }
+
+        .action-btn.cancel {
+            color: #dc2626;
+            border-color: #fecaca;
+        }
+
+        .action-btn.cancel:hover {
+            background: #fee2e2;
+        }
+
+        .action-btn.delete {
+            color: #6b7280;
+        }
+
+        @media (max-width: 768px) {
+            .appointment-details {
+                grid-template-columns: 1fr;
+            }
+
+            .appointment-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a th:href="@{homepage}" class="logo">
+                <div class="logo-icon">👁</div>
+                <div>
+                    <div style="font-weight: 700; font-size: 1.125rem;">VisionCare</div>
+                    <div style="font-size: 0.75rem; color: #6b7280;">Eye Hospital</div>
+                </div>
+            </a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h1>My Appointments</h1>
+            <p>View and manage your scheduled appointments</p>
+        </div>
+
+        <div id="appointmentsContainer"></div>
+    </main>
+
+   <div th:if="${#lists.isEmpty(appointments)}" class="empty-state">
+    <div class="empty-icon">📅</div>
+    <h2>No Appointments Yet</h2>
+    <p>You haven't booked any appointments.</p>
+    <a th:href="@{/doctors}" class="btn">Browse Doctors</a>
+</div>
+
+<div th:if="${!#lists.isEmpty(appointments)}"
+     class="appointments-list">
+
+    <div class="appointment-card"
+         th:each="apt : ${appointments}">
+
+
+        <div class="appointment-header">
+            <div>
+                <h3 th:text="${apt.doctorName}"></h3>
+
+                <span class="status-badge"
+                      th:text="${apt.status}">
+                </span>
+                
+
+   
+
+
+                
+               
+            </div>
+        </div>
+
+        <div class="appointment-details">
+
+            <div class="detail-item">
+                👤 <span th:text="${apt.patientName}"></span>
+            </div>
+
+            <div class="detail-item">
+                📧 <span th:text="${apt.patientEmail}"></span>
+            </div>
+
+            <div class="detail-item">
+                📅 <span th:text="${apt.date}"></span>
+            </div>
+
+            <div class="detail-item">
+                ⏰ <span th:text="${apt.time}"></span>
+            </div>
+
+            <div class="detail-item">
+                📝 <span th:text="${apt.reason}"></span>
+            </div>
+            
+             <!-- Cancel button (only if not cancelled) -->
+    <a th:if="${apt.status != 'CANCELLED'}"
+       th:href="@{/appointments/cancel(id=${apt.id})}"
+       class="action-btn cancel">
+        ❌ Cancel
+    </a>
+
+    <!-- Delete button -->
+    <a th:href="@{/appointments/delete(id=${apt.id})}"
+       class="action-btn delete"
+       onclick="return confirm('Are you sure you want to delete this appointment?')">
+        🗑 Delete
+    </a>
+
+   
+</div>
+            
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

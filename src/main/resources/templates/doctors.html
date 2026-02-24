@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Doctors - VisionCare Eye Hospital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f9fafb;
+        }
+
+        /* Header Styles */
+        .header {
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: #333;
+        }
+
+        .logo-icon {
+            background: #2563eb;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .logo-text h1 {
+            font-size: 1.125rem;
+            font-weight: 700;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #6b7280;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .nav-links .admin-btn {
+            background: #111;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #111;
+        }
+
+        .page-header p {
+            color: #6b7280;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Filter */
+        .filter-section {
+            margin-bottom: 2rem;
+        }
+
+        .filter-section label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #374151;
+        }
+
+        .filter-section select {
+            padding: 0.5rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            min-width: 250px;
+        }
+
+        /* Doctors Grid */
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .doctor-card {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .doctor-card:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .doctor-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            background: #e5e7eb;
+        }
+
+        .doctor-info {
+            padding: 1.5rem;
+        }
+
+        .doctor-info h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+            color: #111;
+        }
+
+        .doctor-specialization {
+            color: #2563eb;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .rating .star {
+            color: #fbbf24;
+        }
+
+        .rating .score {
+            font-weight: 600;
+            margin-left: 0.25rem;
+        }
+
+        .rating .experience {
+            color: #6b7280;
+            font-size: 0.875rem;
+            margin-left: 0.25rem;
+        }
+
+        .doctor-details {
+            margin-bottom: 1rem;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: start;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-icon {
+            margin-top: 0.125rem;
+        }
+
+        .doctor-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .consultation-fee {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .fee-amount {
+            display: block;
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #111;
+        }
+
+        .book-btn {
+            background: #2563eb;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .book-btn:hover {
+            background: #1e40af;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .doctors-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <a th:href="@{home}" class="logo">
+                <div class="logo-icon">👁</div>
+                <div class="logo-text">
+                    <h1>VisionCare</h1>
+                    <p>Eye Hospital</p>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a th:href="@{home}">Home</a>
+                <a th:href="@{doctors}">Our Doctors</a>
+                <a th:href="@{appointments}">My Appointments</a>
+               
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <h1>Our Expert Doctors</h1>
+            <p>Meet our team of highly qualified ophthalmologists dedicated to providing exceptional eye care</p>
+        </div>
+
+        <div class="filter-section">
+            <label for="specialization">Filter by Specialization</label>
+            <select id="specialization" onchange="filterDoctors()">
+                <option value="all">All Specializations</option>
+            </select>
+        </div>
+
+        <div class="doctors-grid" id="doctorsGrid"></div>
+    </main>
+
+    <script>
+        const doctors = [
+            {
+                id: "1",
+                name: "Dr. Sarah Mitchell",
+                specialization: "Cataract & Refractive Surgery",
+                qualification: "MBBS, MS (Ophthalmology)",
+                experience: 15,
+                rating: 4.8,
+                
+                consultationFee: 500,
+                image: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&h=400&fit=crop"
+            },
+            {
+                id: "2",
+                name: "Dr. James Anderson",
+                specialization: "Retina Specialist",
+                qualification: "MBBS, MS, FRCS",
+                experience: 20,
+                rating: 4.9,
+                
+                consultationFee: 600,
+                image: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=400&fit=crop"
+            },
+            {
+                id: "3",
+                name: "Dr. Emily Chen",
+                specialization: "Pediatric Ophthalmology",
+                qualification: "MBBS, DCH, DNB",
+                experience: 12,
+                rating: 4.7,
+                
+                consultationFee: 450,
+                image: "https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&h=400&fit=crop"
+            },
+            {
+                id: "4",
+                name: "Dr. Michael Roberts",
+                specialization: "Glaucoma Specialist",
+                qualification: "MBBS, MS, Fellowship",
+                experience: 18,
+                rating: 4.8,
+                
+                consultationFee: 550,
+                image: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400&h=400&fit=crop"
+            },
+            {
+                id: "5",
+                name: "Dr. Priya Sharma",
+                specialization: "Cornea & External Eye Diseases",
+                qualification: "MBBS, MS, FICO",
+                experience: 14,
+                rating: 4.9,
+                
+                consultationFee: 500,
+                image: "https://images.unsplash.com/photo-1638202993928-7267aad84c31?w=400&h=400&fit=crop"
+            },
+            {
+                id: "6",
+                name: "Dr. David Thompson",
+                specialization: "Oculoplasty & Aesthetics",
+                qualification: "MBBS, MS, FAAO",
+                experience: 16,
+                rating: 4.7,
+                
+                consultationFee: 700,
+                image: "https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=400&h=400&fit=crop"
+            }
+        ];
+
+        // Populate specialization filter
+        function populateFilter() {
+            const select = document.getElementById('specialization');
+            const specializations = [...new Set(doctors.map(d => d.specialization))];
+            
+            specializations.forEach(spec => {
+                const option = document.createElement('option');
+                option.value = spec;
+                option.textContent = spec;
+                select.appendChild(option);
+            });
+        }
+
+        // Render doctors
+        function renderDoctors(filteredDoctors = doctors) {
+            const grid = document.getElementById('doctorsGrid');
+            grid.innerHTML = '';
+
+            filteredDoctors.forEach(doctor => {
+                const card = document.createElement('div');
+                card.className = 'doctor-card';
+                card.innerHTML = `
+                    <img src="${doctor.image}" alt="${doctor.name}" class="doctor-image">
+                    <div class="doctor-info">
+                        <h3>${doctor.name}</h3>
+                        <p class="doctor-specialization">${doctor.specialization}</p>
+                        
+                        <div class="rating">
+                            <span class="star">⭐</span>
+                            <span class="score">${doctor.rating}</span>
+                            <span class="experience">(${doctor.experience} years exp.)</span>
+                        </div>
+
+                        <div class="doctor-details">
+                            <div class="detail-item">
+                                <span class="detail-icon">🎓</span>
+                                <span>${doctor.qualification}</span>
+                            </div>
+                           
+
+                        <div class="doctor-footer">
+                            <div class="consultation-fee">
+                                Consultation Fee
+                                
+                                <span class="fee-amount"><span class="detail-icon">₹</span> ${doctor.consultationFee}</span>
+                            </div>
+                            <a href="/doctors/booking?id=${doctor.id}" class="book-btn">
+                            📅 Book
+                        </a>
+
+
+
+
+                        
+                        
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Filter doctors
+        function filterDoctors() {
+            const selected = document.getElementById('specialization').value;
+            const filtered = selected === 'all' 
+                ? doctors 
+                : doctors.filter(d => d.specialization === selected);
+            renderDoctors(filtered);
+        }
+
+        // Initialize
+        populateFilter();
+        renderDoctors();
+    </script>
+</body>
+</html>
